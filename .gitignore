@@ -1,0 +1,23 @@
+# Built binaries and local archives (never in git).
+/musebridge
+/musebridge.prev
+musebridge.bak-*
+*.tar.gz
+*.bundle
+
+# Backups of the live tree (huge, user data).
+/backup/
+
+# Live data dir contents if ever placed next to the repo
+# (token, pairing code, state, transcripts, tasks).
+token.txt
+pairing_code.txt
+state.json
+transcript*.md
+tasks.json
+*.log
+
+# OS / editor noise.
+.DS_Store
+*.swp
+*~
