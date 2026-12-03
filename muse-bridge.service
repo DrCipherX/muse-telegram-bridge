@@ -1,0 +1,37 @@
+# Muse Bridge — Go runner (systemd user unit template).
+#
+# Install with install.sh, or by hand:
+#   mkdir -p ~/.config/systemd/user
+#   cp muse-bridge.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now muse-bridge.service
+#
+# The runner refuses to start without token.txt in the live dir
+# (see README.md), and fails loud instead of restart-looping
+# forever on a bad config: after 5 failures in 2 min the unit
+# stays failed until you restart it.
+#
+# %h is the installing user's home directory (systemd specifier),
+# so this file works unedited on any machine.
+[Unit]
+Description=Muse Bridge bot — Go runner
+After=network.target
+
+[Service]
+Type=simple
+NoNewPrivileges=true
+PrivateTmp=true
+WorkingDirectory=%h/workspace/muse-bridge
+ExecStart=%h/workspace/muse-bridge/musebridge run --live-dir %h/workspace/muse-bridge-data
+Restart=always
+RestartSec=5
+StartLimitBurst=5
+StartLimitIntervalSec=120
+# If your network needs a proxy to reach api.telegram.org,
+# uncomment and fill in your own proxy here. Never commit a
+# real proxy address or token to the repo.
+#Environment=https_proxy=http://proxy.example:3128
+#Environment=HTTPS_PROXY=http://proxy.example:3128
+
+[Install]
+WantedBy=default.target
